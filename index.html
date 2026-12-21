@@ -112,7 +112,7 @@ function viewCat(c){const y=S.y,L=S.data.filter(e=>e.y==y&&e.m==mon+1&&e.c==c),q
   return `<div class="box"><div class="bar" style="justify-content:space-between"><h2>${cn(c)} — ${mn(mon+1)}</h2>${monSel()}</div>
   <div class="f" id="ad"><div><label>${qr?t("prod"):t("desc")}</label><input id="i" value="${v("item")}"></div>
   ${qr?`<div><label>${t("unit")}</label><select id="u">${UNITS.map(u=>`<option value="${u}" ${u==curU?"selected":""}>${u}</option>`).join("")}</select></div><div><label>${t("qty")}</label><input id="q" type="number" step="any" inputmode="decimal" value="${v("q")}" oninput="calcAmt()"></div><div><label>${t("rate")}</label><input id="r" type="number" step="any" inputmode="decimal" value="${v("r")}" oninput="calcAmt()"></div>`:""}
-  <div><label>${t("amount")}</label><input id="a" type="number" step="any" inputmode="decimal" value="${v("a")}"></div><div><label>${t("date")}</label><input id="d" type="date" value="${e?v("d"):todayStr()}"></div>
+  <div><label>${t("amount")}</label><input id="a" type="number" step="any" inputmode="decimal" value="${v("a")}"></div><div><label>${t("date")} (${bd(e?v("d"):todayStr())})</label><input id="d" type="date" value="${e?v("d"):todayStr()}"></div>
   <div><button class="p" onclick="saveE('${c}')">${e?t("upd"):t("add")}</button>${e?`<button onclick="edit=null;render()">${t("cancel")}</button>`:""}</div></div></div>
   <div class="box">${entryList(L,c,true,t("totalFor",mn(mon+1)))}</div>`}
 function monthData(){const y=S.y,m=mon+1,secs=CATS.map(([c,,,inc])=>({c,inc,L:S.data.filter(e=>e.y==y&&e.m==m&&e.c==c)}));
@@ -125,7 +125,7 @@ function viewMonth(){const d=monthData(),has=d.secs.filter(s=>s.L.length);
 function viewDaily(){const L=S.data.filter(e=>e.d==day&&!CATS.find(k=>k[0]==e.c)[3]);
   const tot=fmt(stot(L));
   const rows=L.length?L.map((x,k)=>{const qr=QR(x.c);return `<tr><td>${dg(k+1)}</td><td class="l">${esc(x.item)||"—"}</td><td class="l">${cn(x.c)}</td><td>${qr&&x.u?esc(x.u):""}</td><td>${qr&&x.q!==""?fmt(x.q):""}</td><td>${qr&&x.r!==""?fmt(x.r):""}</td><td class="exp">${fmt(x.a)}</td></tr>`}).join(""):`<tr><td colspan="7">${t("noDay")}</td></tr>`;
-  return `<div><div class="bar np" style="margin-bottom:10px"><input type="date" value="${day}" onchange="day=this.value;render()"><button class="p" onclick="doPrint()">${t("prDay")}</button></div>
+  return `<div><div class="bar np" style="margin-bottom:10px"><input type="date" value="${day}" onchange="day=this.value;render()"><span class="st"><b>${bd(day)}</b></span><button class="p" onclick="doPrint()">${t("prDay")}</button></div>
   <div class="box"><div class="w"><table><thead><tr><th>${t("no")}</th><th>${t("prod")}</th><th>${t("catg")}</th><th>${t("unit")}</th><th>${t("qtyS")}</th><th>${t("rate")}</th><th>${t("amount")}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="t"><td colspan="6" class="l">${t("tExp")}</td><td class="exp">${tot}</td></tr></tfoot></table></div></div></div>`}
 function calcAmt(){const q=+$("q").value,r=+$("r").value;if(q&&r)$("a").value=Math.round(q*r*100)/100}
 function saveE(c){const a=parseFloat($("a").value);if(isNaN(a)){alert(t("needAmt"));return}
